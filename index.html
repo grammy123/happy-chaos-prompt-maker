@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Chaos Prompt Maker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="header">
+
+        <h1>🐾 Happy Chaos Prompt Maker</h1>
+
+        <p class="subtitle">
+            Create cute, funny AI image prompts in seconds.
+        </p>
+
+    </header>
+
+
+    <!-- =========================
+         PRESETS
+    ========================== -->
+
+    <section class="card">
+
+        <h2>Quick Presets</h2>
+
+        <div class="preset-buttons">
+
+            <button class="preset-btn">
+                ☕ Morning Chaos
+            </button>
+
+            <button class="preset-btn">
+                💼 Work Struggles
+            </button>
+
+            <button class="preset-btn">
+                📚 Cozy Weekend
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         GENERATOR
+    ========================== -->
+
+    <section class="card">
+
+        <h2>Create Your Prompt</h2>
+
+        <!-- Character -->
+
+        <label for="character">
+            Character
+        </label>
+
+        <select id="character">
+
+            <option>Cat</option>
+            <option>Dog</option>
+            <option>Duck</option>
+            <option>Fox</option>
+            <option>Panda</option>
+
+        </select>
+
+
+        <!-- Emotion -->
+
+        <label for="emotion">
+            Emotion
+        </label>
+
+        <select id="emotion">
+
+            <option>Happy</option>
+            <option>Sleepy</option>
+            <option>Grumpy</option>
+            <option>Excited</option>
+            <option>Mischievous</option>
+
+        </select>
+
+
+        <!-- Activity -->
+
+        <label for="activity">
+            Activity
+        </label>
+
+        <select id="activity">
+
+            <option>Drinking Coffee</option>
+            <option>Reading</option>
+            <option>Gaming</option>
+            <option>Painting</option>
+            <option>Relaxing</option>
+
+        </select>
+
+
+        <!-- Art Style -->
+
+        <label for="style">
+            Art Style
+        </label>
+
+        <select id="style">
+
+            <option>Cute 3D</option>
+            <option>Cartoon</option>
+            <option>Clay</option>
+            <option>Plush</option>
+            <option>Storybook</option>
+
+        </select>
+
+
+        <!-- Caption -->
+
+        <label for="caption">
+            Caption Style
+        </label>
+
+        <select id="caption">
+
+            <option>Funny</option>
+            <option>Cute</option>
+            <option>Relatable</option>
+            <option>Sarcastic</option>
+            <option>Wholesome</option>
+
+        </select>
+
+    </section>
+
+
+    <!-- =========================
+         ACTIONS
+    ========================== -->
+
+    <section class="card">
+
+        <div class="button-group">
+
+            <button id="generate-btn" class="primary-btn">
+                ✨ Generate Prompt
+            </button>
+
+            <button id="random-btn">
+                🎲 Randomize
+            </button>
+
+            <button id="clear-btn">
+                🧹 Clear All
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         OUTPUT
+    ========================== -->
+
+    <section class="card">
+
+        <h2>Generated Prompt</h2>
+
+        <div id="prompt-output">
+
+            Your prompt will appear here...
+
+        </div>
+
+        <button id="copy-btn">
+
+            📋 Copy Prompt
+
+        </button>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        Made with ❤️ for creative AI image prompts.
+
+    </footer>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

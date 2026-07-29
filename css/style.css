@@ -1,0 +1,502 @@
+/* =====================================================
+   Happy Chaos Prompt Maker
+   style.css
+===================================================== */
+
+/* ---------- Google Fonts ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ---------- CSS Variables ---------- */
+
+:root{
+
+    --primary:#ff8a3d;
+    --secondary:#ffd166;
+    --accent:#7ed6a7;
+
+    --bg:#fff9f2;
+    --card:#ffffff;
+
+    --text:#2f2f2f;
+    --light:#777;
+
+    --success:#4caf50;
+    --warning:#f4b400;
+    --error:#e53935;
+
+    --shadow:0 12px 30px rgba(0,0,0,.08);
+
+    --radius:18px;
+
+    --transition:.25s ease;
+
+}
+
+
+/* ---------- Reset ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    font-family:'Poppins',sans-serif;
+
+    line-height:1.6;
+
+}
+
+
+/* ---------- Container ---------- */
+
+.container{
+
+    width:min(1100px,92%);
+
+    margin:auto;
+
+    padding:40px 0 60px;
+
+}
+
+
+/* ---------- Header ---------- */
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+}
+
+.header h1{
+
+    font-family:'Fredoka',sans-serif;
+
+    font-size:3rem;
+
+    color:var(--primary);
+
+    margin-bottom:12px;
+
+}
+
+.subtitle{
+
+    color:var(--light);
+
+    font-size:1.05rem;
+
+}
+
+
+/* ---------- Cards ---------- */
+
+.card{
+
+    background:var(--card);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+    padding:28px;
+
+    margin-bottom:25px;
+
+}
+
+.card h2{
+
+    font-family:'Fredoka',sans-serif;
+
+    margin-bottom:20px;
+
+    color:var(--primary);
+
+}
+
+
+/* ---------- Labels ---------- */
+
+label{
+
+    display:block;
+
+    font-weight:600;
+
+    margin-top:18px;
+
+    margin-bottom:8px;
+
+}
+
+
+/* ---------- Dropdown ---------- */
+
+select{
+
+    width:100%;
+
+    padding:14px;
+
+    border:2px solid #ececec;
+
+    border-radius:12px;
+
+    font-size:1rem;
+
+    font-family:'Poppins',sans-serif;
+
+    background:#fff;
+
+    cursor:pointer;
+
+    transition:var(--transition);
+
+}
+
+select:hover{
+
+    border-color:var(--secondary);
+
+}
+
+select:focus{
+
+    outline:none;
+
+    border-color:var(--primary);
+
+}
+
+
+/* ---------- Presets ---------- */
+
+.preset-buttons{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:15px;
+
+}
+
+.preset-btn{
+
+    background:var(--secondary);
+
+    color:#333;
+
+    border:none;
+
+    padding:12px 18px;
+
+    border-radius:999px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:var(--transition);
+
+}
+
+.preset-btn:hover{
+
+    background:var(--primary);
+
+    color:#fff;
+
+    transform:translateY(-2px);
+
+}
+
+
+/* ---------- Button Group ---------- */
+
+.button-group{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:15px;
+
+}
+
+
+/* ---------- Buttons ---------- */
+
+button{
+
+    font-family:'Poppins',sans-serif;
+
+    border:none;
+
+    cursor:pointer;
+
+    border-radius:12px;
+
+    padding:14px 22px;
+
+    transition:var(--transition);
+
+    font-size:1rem;
+
+}
+
+.primary-btn{
+
+    background:var(--primary);
+
+    color:#fff;
+
+    font-weight:600;
+
+}
+
+.primary-btn:hover{
+
+    background:#ff7a20;
+
+}
+
+button:not(.primary-btn){
+
+    background:#f4f4f4;
+
+    color:var(--text);
+
+}
+
+button:not(.primary-btn):hover{
+
+    background:#e8e8e8;
+
+}
+
+
+/* ---------- Prompt Output ---------- */
+
+#prompt-output{
+
+    margin:20px 0;
+
+    background:#fafafa;
+
+    border:2px dashed #ddd;
+
+    border-radius:14px;
+
+    padding:20px;
+
+    min-height:160px;
+
+    white-space:pre-wrap;
+
+    line-height:1.7;
+
+    font-size:1rem;
+
+}
+
+
+/* ---------- Copy Button ---------- */
+
+#copy-btn{
+
+    background:var(--accent);
+
+    color:#fff;
+
+    width:100%;
+
+    font-weight:600;
+
+}
+
+#copy-btn:hover{
+
+    background:#5fc58d;
+
+}
+
+
+/* ---------- Footer ---------- */
+
+footer{
+
+    text-align:center;
+
+    color:var(--light);
+
+    font-size:.9rem;
+
+    margin-top:30px;
+
+}
+
+
+/* ---------- Hover ---------- */
+
+.card:hover{
+
+    transform:translateY(-3px);
+
+    transition:var(--transition);
+
+}
+
+
+/* ---------- Focus ---------- */
+
+button:focus-visible,
+select:focus-visible{
+
+    outline:3px solid var(--secondary);
+
+    outline-offset:3px;
+
+}
+
+
+/* ---------- Disabled ---------- */
+
+button:disabled{
+
+    opacity:.55;
+
+    cursor:not-allowed;
+
+}
+
+
+/* ---------- Success ---------- */
+
+.success{
+
+    color:var(--success);
+
+}
+
+
+/* ---------- Warning ---------- */
+
+.warning{
+
+    color:var(--warning);
+
+}
+
+
+/* ---------- Error ---------- */
+
+.error{
+
+    color:var(--error);
+
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width:900px){
+
+    .header h1{
+
+        font-size:2.4rem;
+
+    }
+
+}
+
+
+@media (max-width:700px){
+
+    .container{
+
+        width:94%;
+
+        padding:25px 0 40px;
+
+    }
+
+    .card{
+
+        padding:22px;
+
+    }
+
+    .button-group{
+
+        flex-direction:column;
+
+    }
+
+    .button-group button{
+
+        width:100%;
+
+    }
+
+    .preset-buttons{
+
+        flex-direction:column;
+
+    }
+
+    .preset-btn{
+
+        width:100%;
+
+    }
+
+}
+
+
+@media (max-width:480px){
+
+    .header h1{
+
+        font-size:2rem;
+
+    }
+
+    .subtitle{
+
+        font-size:.95rem;
+
+    }
+
+}
+
+
+/* ---------- Reduced Motion ---------- */
+
+@media (prefers-reduced-motion:reduce){
+
+    *{
+
+        animation:none !important;
+
+        transition:none !important;
+
+        scroll-behavior:auto;
+
+    }
+
+}
