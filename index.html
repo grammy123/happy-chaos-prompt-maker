@@ -2,220 +2,769 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
     <title>Happy Chaos Prompt Maker</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Styles -->
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-<div class="container">
-
-    <!-- =========================
-         HEADER
-    ========================== -->
-
-    <header class="header">
-
-        <h1>🐾 Happy Chaos Prompt Maker</h1>
-
-        <p class="subtitle">
-            Create cute, funny AI image prompts in seconds.
-        </p>
-
-    </header>
-
-
-    <!-- =========================
-         PRESETS
-    ========================== -->
-
-    <section class="card">
-
-        <h2>Quick Presets</h2>
-
-        <div class="preset-buttons">
-
-            <button class="preset-btn">
-                ☕ Morning Chaos
-            </button>
-
-            <button class="preset-btn">
-                💼 Work Struggles
-            </button>
-
-            <button class="preset-btn">
-                📚 Cozy Weekend
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         GENERATOR
-    ========================== -->
-
-    <section class="card">
-
-        <h2>Create Your Prompt</h2>
-
-        <!-- Character -->
-
-        <label for="character">
-            Character
-        </label>
-
-        <select id="character">
-
-            <option>Cat</option>
-            <option>Dog</option>
-            <option>Duck</option>
-            <option>Fox</option>
-            <option>Panda</option>
-
-        </select>
-
-
-        <!-- Emotion -->
-
-        <label for="emotion">
-            Emotion
-        </label>
-
-        <select id="emotion">
-
-            <option>Happy</option>
-            <option>Sleepy</option>
-            <option>Grumpy</option>
-            <option>Excited</option>
-            <option>Mischievous</option>
-
-        </select>
-
-
-        <!-- Activity -->
-
-        <label for="activity">
-            Activity
-        </label>
-
-        <select id="activity">
-
-            <option>Drinking Coffee</option>
-            <option>Reading</option>
-            <option>Gaming</option>
-            <option>Painting</option>
-            <option>Relaxing</option>
-
-        </select>
-
-
-        <!-- Art Style -->
-
-        <label for="style">
-            Art Style
-        </label>
-
-        <select id="style">
-
-            <option>Cute 3D</option>
-            <option>Cartoon</option>
-            <option>Clay</option>
-            <option>Plush</option>
-            <option>Storybook</option>
-
-        </select>
-
-
-        <!-- Caption -->
-
-        <label for="caption">
-            Caption Style
-        </label>
-
-        <select id="caption">
-
-            <option>Funny</option>
-            <option>Cute</option>
-            <option>Relatable</option>
-            <option>Sarcastic</option>
-            <option>Wholesome</option>
-
-        </select>
-
-    </section>
-
-
-    <!-- =========================
-         ACTIONS
-    ========================== -->
-
-    <section class="card">
-
-        <div class="button-group">
-
-            <button id="generate-btn" class="primary-btn">
-                ✨ Generate Prompt
-            </button>
-
-            <button id="random-btn">
-                🎲 Randomize
-            </button>
-
-            <button id="clear-btn">
-                🧹 Clear All
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         OUTPUT
-    ========================== -->
-
-    <section class="card">
-
-        <h2>Generated Prompt</h2>
-
-        <div id="prompt-output">
-
-            Your prompt will appear here...
-
-        </div>
-
-        <button id="copy-btn">
-
-            📋 Copy Prompt
-
+    <!-- Falling snow -->
+
+    <div
+        id="snow-layer"
+        class="snow-layer"
+        aria-hidden="true"
+    ></div>
+
+
+    <!-- Floating decorations -->
+
+    <div
+        class="page-decorations"
+        aria-hidden="true"
+    >
+        <span
+            class="floating-decoration floating-decoration--butterfly-one"
+        >
+            🦋
+        </span>
+
+        <span
+            class="floating-decoration floating-decoration--butterfly-two"
+        >
+            🦋
+        </span>
+
+        <span
+            class="floating-decoration floating-decoration--paw-one"
+        >
+            🐾
+        </span>
+
+        <span
+            class="floating-decoration floating-decoration--paw-two"
+        >
+            🐾
+        </span>
+
+        <span
+            class="floating-decoration floating-decoration--sparkle-one"
+        >
+            ✨
+        </span>
+
+        <span
+            class="floating-decoration floating-decoration--sparkle-two"
+        >
+            ✨
+        </span>
+    </div>
+
+
+    <!-- Paw scroll controls -->
+
+    <nav
+        class="paw-scroll-controls"
+        aria-label="Page navigation"
+    >
+        <button
+            type="button"
+            id="scroll-top-btn"
+            class="paw-scroll-btn paw-scroll-btn--top"
+            aria-label="Scroll to the top of the page"
+            title="Back to top"
+        >
+            <span class="paw-scroll-arrow" aria-hidden="true">
+                ↑
+            </span>
+
+            <span class="paw-scroll-icon" aria-hidden="true">
+                🐾
+            </span>
         </button>
 
-    </section>
+        <button
+            type="button"
+            id="scroll-bottom-btn"
+            class="paw-scroll-btn paw-scroll-btn--bottom"
+            aria-label="Scroll to the bottom of the page"
+            title="Go to bottom"
+        >
+            <span class="paw-scroll-icon" aria-hidden="true">
+                🐾
+            </span>
+
+            <span class="paw-scroll-arrow" aria-hidden="true">
+                ↓
+            </span>
+        </button>
+    </nav>
 
 
-    <!-- =========================
-         FOOTER
-    ========================== -->
+    <div class="container">
 
-    <footer>
+        <!-- Header -->
 
-        Made with ❤️ for creative AI image prompts.
+        <header class="header" id="page-top">
 
-    </footer>
+            <div
+                class="header-accents"
+                aria-hidden="true"
+            >
+                <span
+                    class="header-accent header-accent--left"
+                >
+                    ✨
+                </span>
 
+                <span
+                    class="header-accent header-accent--right"
+                >
+                    🦋
+                </span>
+
+                <span
+                    class="header-accent header-accent--bottom-left"
+                >
+                    🐾
+                </span>
+
+                <span
+                    class="header-accent header-accent--bottom-right"
+                >
+                    ✨
+                </span>
+            </div>
+
+            <h1>
+                🐾 Happy Chaos Prompt Maker
+            </h1>
+
+            <img
+                src="assets/images/happy-chaos-header.jpg"
+                alt="Colorful Happy Chaos Prompt Maker header artwork"
+                class="header-image"
+            >
+
+            <p class="subtitle">
+                Create cute, funny AI image prompts in seconds.
+            </p>
+
+        </header>
+
+
+        <!-- Scrolling marquee -->
+
+        <div
+            class="marquee"
+            aria-label="Creative prompt message"
+        >
+            <div class="marquee-track">
+
+                <span>
+                    ✨ Mix, match, randomize, and create something
+                    delightfully chaotic! ✨
+                </span>
+
+                <span aria-hidden="true">
+                    ✨ Mix, match, randomize, and create something
+                    delightfully chaotic! ✨
+                </span>
+
+            </div>
+        </div>
+
+
+        <main>
+
+            <!-- Quick Presets -->
+
+            <section
+                class="card"
+                aria-labelledby="preset-heading"
+            >
+
+                <h2 id="preset-heading">
+                    Quick Presets
+                </h2>
+
+                <label for="preset-select">
+                    Choose a ready-made idea
+                </label>
+
+                <select
+                    id="preset-select"
+                    name="preset-select"
+                >
+                    <option value="">
+                        Select a preset
+                    </option>
+
+                    <option value="morning-chaos">
+                        ☕ Morning Chaos
+                    </option>
+
+                    <option value="work-struggles">
+                        💼 Work Struggles
+                    </option>
+
+                    <option value="cozy-weekend">
+                        📚 Cozy Weekend
+                    </option>
+
+                    <option value="snack-attack">
+                        🍕 Snack Attack
+                    </option>
+
+                    <option value="creative-mode">
+                        🎨 Creative Mode
+                    </option>
+
+                    <option value="gamer-life">
+                        🎮 Gamer Life
+                    </option>
+
+                    <option value="rainy-day">
+                        🌧️ Rainy Day Vibes
+                    </option>
+
+                    <option value="vacation-mood">
+                        🏖️ Vacation Mood
+                    </option>
+
+                    <option value="spring-happiness">
+                        🌸 Spring Happiness
+                    </option>
+
+                    <option value="spooky-season">
+                        🎃 Spooky Season
+                    </option>
+
+                    <option value="holiday-cheer">
+                        🎄 Holiday Cheer
+                    </option>
+
+                    <option value="winter-snuggles">
+                        ❄️ Winter Snuggles
+                    </option>
+
+                    <option value="party-animal">
+                        🎉 Party Animal
+                    </option>
+
+                    <option value="nap-time">
+                        😴 Nap Time
+                    </option>
+
+                    <option value="maximum-chaos">
+                        🤪 Maximum Chaos
+                    </option>
+                </select>
+
+                <button
+                    type="button"
+                    id="apply-preset-btn"
+                >
+                    ✨ Apply Preset
+                </button>
+
+            </section>
+
+
+            <!-- Generator Controls -->
+
+            <section
+                class="card"
+                aria-labelledby="generator-heading"
+            >
+
+                <h2 id="generator-heading">
+                    Create Your Prompt
+                </h2>
+
+
+                <label for="character">
+                    Character
+                </label>
+
+                <select
+                    id="character"
+                    name="character"
+                >
+                    <option>None</option>
+                </select>
+
+
+                <label for="emotion">
+                    Emotion
+                </label>
+
+                <select
+                    id="emotion"
+                    name="emotion"
+                >
+                    <option>None</option>
+                </select>
+
+
+                <label for="activity">
+                    Activity
+                </label>
+
+                <select
+                    id="activity"
+                    name="activity"
+                >
+                    <option>None</option>
+                </select>
+
+
+                <label for="scene">
+                    Scene / Location
+                </label>
+
+                <select
+                    id="scene"
+                    name="scene"
+                >
+                    <option>None</option>
+                </select>
+
+
+                <label for="style">
+                    Art Style
+                </label>
+
+                <select
+                    id="style"
+                    name="style"
+                >
+                    <option>None</option>
+                </select>
+
+
+                <label for="typography">
+                    Typography Style
+                </label>
+
+                <select
+                    id="typography"
+                    name="typography"
+                >
+                    <option>None</option>
+                </select>
+
+
+                <label for="decorations">
+                    Decorations
+                </label>
+
+                <select
+                    id="decorations"
+                    name="decorations"
+                >
+                    <option>None</option>
+                </select>
+
+
+                <label for="caption">
+                    Caption Style
+                </label>
+
+                <select
+                    id="caption"
+                    name="caption"
+                >
+                    <option>None</option>
+                </select>
+
+
+                <label for="chaos">
+                    Chaos Level
+                </label>
+
+                <select
+                    id="chaos"
+                    name="chaos"
+                >
+                    <option>None</option>
+                </select>
+
+            </section>
+
+
+            <!-- Generator Actions -->
+
+            <section
+                class="card action-card"
+                aria-label="Generator actions"
+            >
+
+                <div class="button-group">
+
+                    <button
+                        type="button"
+                        id="generate-btn"
+                        class="primary-btn"
+                    >
+                        ✨ Generate Prompt
+                    </button>
+
+                    <button
+                        type="button"
+                        id="random-btn"
+                    >
+                        🎲 Randomize
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clear-btn"
+                    >
+                        🧹 Clear All
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Prompt Output -->
+
+            <section
+                class="card output-card"
+                aria-labelledby="output-heading"
+            >
+
+                <h2 id="output-heading">
+                    Generated Prompt
+                </h2>
+
+                <div
+                    id="prompt-output"
+                    role="status"
+                    aria-live="polite"
+                    tabindex="0"
+                >
+                    Your prompt will appear here...
+                </div>
+
+                <button
+                    type="button"
+                    id="copy-btn"
+                >
+                    📋 Copy Prompt
+                </button>
+
+            </section>
+
+            <!-- Premium Outputs -->
+
+<section
+    class="card premium-outputs"
+    aria-labelledby="premium-outputs-heading"
+>
+    <div class="premium-outputs-header">
+        <div>
+            <p class="premium-eyebrow">
+                ✨ Expanded Creative Tools
+            </p>
+
+            <h2 id="premium-outputs-heading">
+                Premium Outputs
+            </h2>
+
+            <p class="premium-description">
+                Generate ready-to-use music, video, marketing,
+                and Custom GPT content from the same selections.
+            </p>
+        </div>
+
+        <span class="premium-badge">
+            Premium
+        </span>
+    </div>
+
+    <div
+        class="premium-tabs"
+        role="tablist"
+        aria-label="Premium output types"
+    >
+        <button
+            type="button"
+            id="suno-tab"
+            class="premium-tab is-active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="suno-panel"
+            data-premium-tab="suno"
+        >
+            🎵 Suno Music
+        </button>
+
+        <button
+            type="button"
+            id="video-tab"
+            class="premium-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="video-panel"
+            data-premium-tab="video"
+        >
+            🎬 Video Script
+        </button>
+
+        <button
+            type="button"
+            id="marketing-tab"
+            class="premium-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="marketing-panel"
+            data-premium-tab="marketing"
+        >
+            📣 Marketing
+        </button>
+
+        <button
+            type="button"
+            id="gpt-tab"
+            class="premium-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="gpt-panel"
+            data-premium-tab="gpt"
+        >
+            🤖 Custom GPT
+        </button>
+    </div>
+
+    <div class="premium-panels">
+
+        <!-- Suno AI Music Prompt -->
+
+        <article
+            id="suno-panel"
+            class="premium-panel is-active"
+            role="tabpanel"
+            aria-labelledby="suno-tab"
+            data-premium-panel="suno"
+        >
+            <div class="premium-panel-heading">
+                <div>
+                    <h3>🎵 Suno AI Music Prompt</h3>
+
+                    <p>
+                        A complete music concept inspired by your
+                        current character, mood, activity, and style.
+                    </p>
+                </div>
+            </div>
+
+            <div
+                id="suno-output"
+                class="premium-output-box"
+                role="status"
+                aria-live="polite"
+                tabindex="0"
+            >
+                Generate your main prompt to create a Suno AI music prompt.
+            </div>
+
+            <button
+                type="button"
+                id="copy-suno-btn"
+                class="premium-copy-btn"
+                data-copy-target="suno-output"
+            >
+                📋 Copy Suno Prompt
+            </button>
+        </article>
+
+
+        <!-- Video Script Prompt -->
+
+        <article
+            id="video-panel"
+            class="premium-panel"
+            role="tabpanel"
+            aria-labelledby="video-tab"
+            data-premium-panel="video"
+            hidden
+        >
+            <div class="premium-panel-heading">
+                <div>
+                    <h3>🎬 Video Script Prompt</h3>
+
+                    <p>
+                        A complete short-form video concept with scenes,
+                        narration, captions, and visual direction.
+                    </p>
+                </div>
+            </div>
+
+            <div
+                id="video-output"
+                class="premium-output-box"
+                role="status"
+                aria-live="polite"
+                tabindex="0"
+            >
+                Generate your main prompt to create a video script prompt.
+            </div>
+
+            <button
+                type="button"
+                id="copy-video-btn"
+                class="premium-copy-btn"
+                data-copy-target="video-output"
+            >
+                📋 Copy Video Script
+            </button>
+        </article>
+
+
+        <!-- Marketing Prompt -->
+
+        <article
+            id="marketing-panel"
+            class="premium-panel"
+            role="tabpanel"
+            aria-labelledby="marketing-tab"
+            data-premium-panel="marketing"
+            hidden
+        >
+            <div class="premium-panel-heading">
+                <div>
+                    <h3>📣 Marketing Prompt</h3>
+
+                    <p>
+                        Ready-to-use promotional content for social media,
+                        products, campaigns, and creative offers.
+                    </p>
+                </div>
+            </div>
+
+            <div
+                id="marketing-output"
+                class="premium-output-box"
+                role="status"
+                aria-live="polite"
+                tabindex="0"
+            >
+                Generate your main prompt to create a marketing prompt.
+            </div>
+
+            <button
+                type="button"
+                id="copy-marketing-btn"
+                class="premium-copy-btn"
+                data-copy-target="marketing-output"
+            >
+                📋 Copy Marketing Prompt
+            </button>
+        </article>
+
+
+        <!-- Custom GPT Builder -->
+
+        <article
+            id="gpt-panel"
+            class="premium-panel"
+            role="tabpanel"
+            aria-labelledby="gpt-tab"
+            data-premium-panel="gpt"
+            hidden
+        >
+            <div class="premium-panel-heading">
+                <div>
+                    <h3>🤖 Custom GPT Builder</h3>
+
+                    <p>
+                        A full Custom GPT configuration with instructions,
+                        behavior rules, knowledge suggestions, starters,
+                        and testing guidance.
+                    </p>
+                </div>
+            </div>
+
+            <div
+                id="gpt-output"
+                class="premium-output-box premium-output-box--large"
+                role="status"
+                aria-live="polite"
+                tabindex="0"
+            >
+                Generate your main prompt to create a complete Custom GPT configuration.
+            </div>
+
+            <button
+                type="button"
+                id="copy-gpt-btn"
+                class="premium-copy-btn"
+                data-copy-target="gpt-output"
+            >
+                📋 Copy Custom GPT Configuration
+            </button>
+        </article>
+
+    </div>
+</section>
+
+
+<!-- Premium toast message -->
+
+<div
+    id="premium-toast"
+    class="premium-toast"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+    hidden
+>
+    Premium output copied!
 </div>
 
-<script src="js/script.js"></script>
+        </main>
+
+
+        <!-- Footer -->
+
+        <footer id="page-bottom">
+    <p>
+        © <span id="current-year"></span>
+        Happy Chaos Prompt Maker. All rights reserved.
+    </p>
+
+    <p class="footer-note">
+        Made with 💗 for creative AI image prompts.
+    </p>
+</footer>
+
+    </div>
+
+
+    <script src="js/script.js"></script>
 
 </body>
 </html>
